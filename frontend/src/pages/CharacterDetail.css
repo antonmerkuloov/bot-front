@@ -654,3 +654,52 @@
 .stepper-input:focus {
     border-color: #4ade80;
 }
+/* ====== Степперы: инпут + кнопки в одну строку ====== */
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.vitals-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.vitals-controls .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.vitals-controls .vitals-slash {
+    flex-shrink: 0;
+    color: var(--text-muted, #8b93a1);
+    font-size: 14px;
+}
+
+.stepper-input {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    flex-shrink: 0;
+}
+
+.stepper-input::-webkit-outer-spin-button,
+.stepper-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stepper-input:focus {
+    border-color: #4ade80;
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25);
+}

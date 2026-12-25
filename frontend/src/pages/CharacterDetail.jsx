@@ -67,7 +67,7 @@ function getDurabilityColor(pct) {
     return { hex: `rgb(${r}, ${g}, ${b})`, glow: `rgba(${r}, ${g}, ${b}, 0.5)` };
 }
 
-function StepperInput({ value, onCommit, min = 0, max, width = 48 }) {
+function StepperInput({ value, onCommit, min = 0, max, width = 44 }) {
     const [local, setLocal] = useState(String(value));
     useEffect(() => { setLocal(String(value)); }, [value]);
 
@@ -88,7 +88,26 @@ function StepperInput({ value, onCommit, min = 0, max, width = 48 }) {
             onChange={(e) => setLocal(e.target.value)}
             onBlur={commit}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); e.target.blur(); } }}
-            style={{ width }}
+            style={{
+                width,
+                minWidth: 0,
+                maxWidth: width,
+                boxSizing: 'border-box',
+                height: 28,
+                lineHeight: '26px',
+                padding: '0 4px',
+                textAlign: 'center',
+                fontSize: 14,
+                fontWeight: 600,
+                background: 'transparent',
+                border: '1px solid var(--border-subtle, #2a2f3a)',
+                borderRadius: 4,
+                color: 'var(--text-primary, #e6e6e6)',
+                outline: 'none',
+                WebkitAppearance: 'none',
+                appearance: 'none',
+                MozAppearance: 'textfield',
+            }}
             inputMode="numeric"
         />
     );
