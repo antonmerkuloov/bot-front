@@ -1,21 +1,29 @@
 @import './Circles.css';
 
+.economy-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
 .economy-card {
-    background-color: #2b2d31;
-    border-radius: 8px;
+    background-color: var(--bg-surface-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
     padding: 32px;
-    max-width: 600px;
+    max-width: 640px;
     margin-top: 20px;
 }
 
 .economy-card h2 {
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 8px;
     font-size: 20px;
 }
 
 .economy-hint {
-    color: #888;
+    color: var(--text-muted);
     font-size: 14px;
     margin-bottom: 24px;
 }
@@ -27,11 +35,10 @@
 }
 
 .success-msg {
-    color: #4ade80;
+    color: var(--accent-emerald);
     font-size: 14px;
 }
 
-/* Стили для калькулятора */
 .calc-layout {
     display: flex;
     gap: 24px;
@@ -47,19 +54,19 @@
 
 .calc-cart {
     flex: 1;
-    background-color: #2b2d31;
+    background-color: var(--bg-surface-elevated);
     padding: 20px;
-    border-radius: 8px;
-    border: 1px solid #3f4147;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
 }
 
 .calc-cart h2 {
     font-size: 18px;
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 16px;
-    border-bottom: 1px solid #3f4147;
+    border-bottom: 1px solid var(--border-subtle);
     padding-bottom: 10px;
 }
 
@@ -74,17 +81,46 @@
 .cart-item {
     display: flex;
     align-items: center;
-    background-color: #1e1f22;
+    background-color: var(--bg-recessed);
     padding: 10px;
-    border-radius: 6px;
+    border-radius: var(--radius-md);
     font-size: 14px;
+    color: var(--text-primary);
 }
 
 .cart-total {
     margin-top: 16px;
     padding-top: 16px;
-    border-top: 1px solid #3f4147;
+    border-top: 1px solid var(--border-subtle);
     font-size: 18px;
-    color: #4ade80;
+    color: var(--accent-emerald);
     text-align: right;
+}
+
+.converter-section {
+    margin-top: 24px;
+    padding: 16px;
+    background-color: var(--bg-recessed);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.converter-section h3 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.converter-result {
+    margin-top: 12px;
+    padding: 12px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--accent-emerald);
+    font-size: 16px;
+    text-align: center;
 }

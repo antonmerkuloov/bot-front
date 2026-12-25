@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
 import api from '../api';
 import Modal from '../components/Modal';
+import { ICONS } from '../icons';
 import './Spells.css';
 
 export default function Spells() {
@@ -8,7 +9,7 @@ export default function Spells() {
     const [circles, setCircles] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-    
+
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingId, setEditingId] = useState(null);
     const [formData, setFormData] = useState({
@@ -24,29 +25,22 @@ export default function Spells() {
     const loadData = async () => {
         setLoading(true);
         try {
-            const [spellsRes, circlesRes] = await Promise.all([
-                api.get('/spells'),
-                api.get('/circles')
-            ]);
+            const [spellsRes, circlesRes] = await Promise.all([api.get('/spells'), api.get('/circles')]);
             setSpells(spellsRes.data);
             setCircles(circlesRes.data.filter(c => c.is_active));
             setError('');
         } catch (err) {
             setError(err.response?.data?.error || 'Ошибка загрузки');
-        } finally {
-            setLoading(false);
-        }
+        } finally { setLoading(false); }
     };
 
     useEffect(() => { loadData(); }, []);
 
-    const filteredSpells = useMemo(() => {
-        return spells.filter(s => {
-            const matchesSearch = s.name.toLowerCase().includes(searchTerm.toLowerCase());
-            const matchesCircle = filterCircle === 'all' || s.circle_id === Number(filterCircle);
-            return matchesSearch && matchesCircle;
-        });
-    }, [spells, searchTerm, filterCircle]);
+    const filteredSpells = useMemo(() => spells.filter(s => {
+        const matchesSearch = s.name.toLowerCase().includes(searchTerm.toLowerCase());
+        const matchesCircle = filterCircle === 'all' || s.circle_id === Number(filterCircle);
+        return matchesSearch && matchesCircle;
+    }), [spells, searchTerm, filterCircle]);
 
     const totalPages = Math.ceil(filteredSpells.length / perPage);
     const currentSpells = filteredSpells.slice((page - 1) * perPage, page * perPage);
@@ -55,10 +49,7 @@ export default function Spells() {
 
     const handleOpenCreate = () => {
         setEditingId(null);
-        setFormData({
-            name: '', circle_id: circles[0]?.id || '', damage_dice: 0, guaranteed_damage: 0,
-            mana_cost: 0, stamina_cost: 0, threshold: 10, effect_text: ''
-        });
+        setFormData({ name: '', circle_id: circles[0]?.id || '', damage_dice: 0, guaranteed_damage: 0, mana_cost: 0, stamina_cost: 0, threshold: 10, effect_text: '' });
         setIsModalOpen(true);
     };
 
@@ -79,45 +70,34 @@ export default function Spells() {
         try {
             if (editingId) await api.put(`/spells/${editingId}`, formData);
             else await api.post('/spells', formData);
-            setIsModalOpen(false);
-            loadData();
-        } catch (err) {
-            alert(err.response?.data?.error || 'Ошибка сохранения');
-        }
+            setIsModalOpen(false); loadData();
+        } catch (err) { alert(err.response?.data?.error || 'Ошибка сохранения'); }
     };
 
     const handleDelete = async (id, name) => {
         if (!window.confirm(`Удалить заклинание "${name}" у всех персонажей?`)) return;
-        try {
-            await api.delete(`/spells/${id}`);
-            loadData();
-        } catch (err) {
-            alert(err.response?.data?.error || 'Ошибка удаления');
-        }
+        try { await api.delete(`/spells/${id}`); loadData(); }
+        catch (err) { alert(err.response?.data?.error || 'Ошибка удаления'); }
     };
 
     return (
         <div className="page-container">
             <div className="page-header-area">
                 <div className="header-top">
-                    <h1>📜 Заклинания</h1>
+                    <h1 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ display: 'inline-flex' }} dangerouslySetInnerHTML={{ __html: ICONS.spells }} />
+                        Заклинания
+                    </h1>
                     <button className="btn-primary" onClick={handleOpenCreate}>➕ Создать заклинание</button>
                 </div>
                 <div className="filters-bar">
-                    <input 
-                        placeholder="🔍 Поиск по названию..." 
-                        value={searchTerm} 
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        className="search-input"
-                    />
+                    <input placeholder="🔍 Поиск по названию..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="search-input" />
                     <select value={filterCircle} onChange={(e) => setFilterCircle(e.target.value)}>
                         <option value="all">Все круги</option>
                         {circles.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
                     <select value={perPage} onChange={(e) => setPerPage(Number(e.target.value))}>
-                        <option value={5}>5 на страницу</option>
-                        <option value={10}>10 на страницу</option>
-                        <option value={15}>15 на страницу</option>
+                        <option value={5}>5 на страницу</option><option value={10}>10 на страницу</option><option value={15}>15 на страницу</option>
                     </select>
                 </div>
             </div>
@@ -127,22 +107,19 @@ export default function Spells() {
                 {loading ? <p>Загрузка...</p> : (
                     <table className="data-table">
                         <thead>
-                            <tr>
-                                <th>Название</th>
-                                <th>Круг</th>
-                                <th>Урон</th>
-                                <th>Мана</th>
-                                <th>Вын-ть</th>
-                                <th>Сложность</th>
-                                <th>Действия</th>
-                            </tr>
+                            <tr><th>Название</th><th>Круг</th><th>Урон</th><th>Мана</th><th>Вын-ть</th><th>Сложность</th><th>Действия</th></tr>
                         </thead>
                         <tbody>
                             {currentSpells.length === 0 ? (
-                                <tr><td colSpan="7" style={{textAlign: 'center', color: '#888', padding: '30px'}}>Ничего не найдено</td></tr>
-                            ) : currentSpells.map((spell) => (
+                                <tr><td colSpan="7" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '30px' }}>Ничего не найдено</td></tr>
+                            ) : currentSpells.map(spell => (
                                 <tr key={spell.id}>
-                                    <td><strong>{spell.name}</strong></td>
+                                    <td>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                            <span className="item-icon spells" dangerouslySetInnerHTML={{ __html: ICONS.orb }} />
+                                            <strong>{spell.name}</strong>
+                                        </div>
+                                    </td>
                                     <td>{spell.magic_circles ? spell.magic_circles.name : '—'}</td>
                                     <td>D{spell.damage_dice}+{spell.guaranteed_damage}</td>
                                     <td>{spell.mana_cost}</td>
@@ -180,38 +157,16 @@ export default function Spells() {
                             {circles.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                         </select>
                     </div>
-
                     <div className="form-row-split">
-                        <div className="form-row">
-                            <label>Кубик урона</label>
-                            <input type="number" min="0" value={formData.damage_dice} onChange={(e) => setFormData({...formData, damage_dice: Number(e.target.value)})} />
-                        </div>
-                        <div className="form-row">
-                            <label>Гарант урона</label>
-                            <input type="number" min="0" value={formData.guaranteed_damage} onChange={(e) => setFormData({...formData, guaranteed_damage: Number(e.target.value)})} />
-                        </div>
+                        <div className="form-row"><label>Кубик урона</label><input type="number" min="0" value={formData.damage_dice} onChange={(e) => setFormData({...formData, damage_dice: Number(e.target.value)})} /></div>
+                        <div className="form-row"><label>Гарант урона</label><input type="number" min="0" value={formData.guaranteed_damage} onChange={(e) => setFormData({...formData, guaranteed_damage: Number(e.target.value)})} /></div>
                     </div>
-
                     <div className="form-row-split">
-                        <div className="form-row">
-                            <label>Стоимость маны</label>
-                            <input type="number" min="0" value={formData.mana_cost} onChange={(e) => setFormData({...formData, mana_cost: Number(e.target.value)})} />
-                        </div>
-                        <div className="form-row">
-                            <label>Стоимость выносливости</label>
-                            <input type="number" min="0" value={formData.stamina_cost} onChange={(e) => setFormData({...formData, stamina_cost: Number(e.target.value)})} />
-                        </div>
+                        <div className="form-row"><label>Стоимость маны</label><input type="number" min="0" value={formData.mana_cost} onChange={(e) => setFormData({...formData, mana_cost: Number(e.target.value)})} /></div>
+                        <div className="form-row"><label>Стоимость выносливости</label><input type="number" min="0" value={formData.stamina_cost} onChange={(e) => setFormData({...formData, stamina_cost: Number(e.target.value)})} /></div>
                     </div>
-
-                    <div className="form-row">
-                        <label>Сложность (порог)</label>
-                        <input type="number" min="1" max="30" value={formData.threshold} onChange={(e) => setFormData({...formData, threshold: Number(e.target.value)})} />
-                    </div>
-                    <div className="form-row">
-                        <label>Эффект заклинания (текст)</label>
-                        <textarea rows="4" value={formData.effect_text} onChange={(e) => setFormData({...formData, effect_text: e.target.value})} placeholder="Описание того, что делает заклинание..." />
-                    </div>
-
+                    <div className="form-row"><label>Сложность (порог)</label><input type="number" min="1" max="30" value={formData.threshold} onChange={(e) => setFormData({...formData, threshold: Number(e.target.value)})} /></div>
+                    <div className="form-row"><label>Эффект заклинания (текст)</label><textarea rows="4" value={formData.effect_text} onChange={(e) => setFormData({...formData, effect_text: e.target.value})} placeholder="Описание того, что делает заклинание..." /></div>
                     <div className="form-actions">
                         <button type="submit" className="btn-success">Сохранить</button>
                         <button type="button" className="btn-secondary" onClick={() => setIsModalOpen(false)}>Отмена</button>

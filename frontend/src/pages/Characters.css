@@ -1,11 +1,74 @@
-@import './Circles.css';
-
-/* Делаем строки кликабельными */
-.clickable-row {
-    cursor: pointer;
-    transition: background-color 0.2s;
+/* ====== Picker слотов в модалке «Выдать предмет» ====== */
+.slot-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.clickable-row:hover {
-    background-color: #35373c;
+.slot-pick-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--bg-recessed, #1b1f27);
+    border: 1px solid var(--border-subtle, #2a2f3a);
+    border-radius: 8px;
+    color: var(--text-primary, #e6e6e6);
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.2;
+    max-width: 100%;
+}
+
+.slot-pick-btn:hover {
+    border-color: var(--border-strong, #4a5160);
+}
+
+.slot-pick-btn.selected {
+    border-color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25) inset;
+}
+
+.slot-pick-btn.occupied {
+    opacity: 0.75;
+}
+
+.slot-pick-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    color: var(--text-secondary, #b8c0cc);
+    font-size: 14px;
+}
+
+.slot-pick-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+.slot-pick-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.slot-pick-name {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.slot-pick-hint {
+    font-size: 11px;
+    color: var(--text-muted, #8b93a1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
 }

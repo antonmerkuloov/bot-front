@@ -1,21 +1,643 @@
 @import './Circles.css';
 
-.tabs-bar { display: flex; gap: 8px; margin-top: 16px; border-bottom: 1px solid #3f4147; }
-.tab-btn { background: none; color: #b5bac1; padding: 10px 20px; border-radius: 6px 6px 0 0; border-bottom: 2px solid transparent; font-size: 15px; }
-.tab-btn:hover { background-color: #2b2d31; color: #fff; }
-.tab-btn.active { color: #fff; border-bottom: 2px solid #5865f2; font-weight: bold; }
+/* ===== Шапка карточки ===== */
+.char-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
 
-.attributes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 20px 0; }
-.attr-card { background-color: #2b2d31; padding: 16px; border-radius: 8px; border: 1px solid #3f4147; }
-.attr-card h3 { font-size: 14px; color: #b5bac1; margin-bottom: 12px; }
-.attr-row { display: flex; align-items: center; gap: 8px; }
-.attr-row input { width: 100%; padding: 8px; text-align: center; }
-.attr-row input.max-input { background-color: #1e1f22; color: #b5bac1; }
-.attr-row span { color: #888; font-size: 18px; }
+.char-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-.modal-skill-list { display: flex; flex-direction: column; gap: 4px; background-color: #1e1f22; padding: 10px; border-radius: 6px; border: 1px solid #3f4147; }
-.modal-skill-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background-color: #2b2d31; border-radius: 6px; cursor: pointer; transition: background-color 0.15s; }
-.modal-skill-item:hover { background-color: #35373c; }
-.modal-skill-item.selected { background-color: #5865f2; color: white; }
+.char-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #24324a;
+    border: 1px solid #34486b;
+    color: #93c5fd;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 
-.modal-form .pagination-footer button { padding: 6px 12px; font-size: 13px; }
+.char-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.char-name-row h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.char-tag {
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background-color: #1c2230;
+    border: 1px solid #2d364a;
+    color: #8b949e;
+    border-radius: 4px;
+}
+
+.char-header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ===== Табы ===== */
+.tabs-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+    background: none;
+    color: var(--text-muted);
+    padding: 10px 18px;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color .15s ease, background-color .15s ease, border-color .15s ease;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-row-hover);
+}
+
+.tab-btn.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.char-tab-pad {
+    padding: 20px 32px;
+}
+
+/* ===== Vitals ===== */
+.vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.vitals-card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vitals-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.vitals-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+.vitals-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+.vitals-icon svg { width: 16px; height: 16px; }
+
+.vitals-code {
+    font-size: 11px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+.vitals-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vitals-slash {
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* ===== Тулбар ===== */
+.char-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.char-toolbar input,
+.char-toolbar select {
+    min-width: 140px;
+}
+
+/* ===== Заголовки ===== */
+.inv-group-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    padding: 0 8px 6px 8px;
+}
+
+.inv-head-row,
+.skill-head-row,
+.spell-head-row {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    padding: 0 16px 8px 16px;
+}
+
+.inv-table {
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.inv-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ===== Сетки ===== */
+.inv-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 2.2fr) 130px 110px 150px 180px 44px;
+    align-items: center;
+    gap: 12px;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) 120px minmax(160px, 1.5fr) 150px 44px;
+    align-items: center;
+    gap: 12px;
+}
+
+.spell-grid {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(200px, 1.6fr) 170px 44px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== Ячейки ===== */
+.inv-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.inv-name-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.inv-name-main {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inv-name-id {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+}
+
+.inv-dash {
+    color: #4b5563;
+    font-size: 14px;
+    user-select: none;
+}
+
+.inv-action-cell {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.dur-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.ammo-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.ammo-max { color: var(--text-muted); font-size: 12px; }
+.ammo-note { color: var(--text-secondary); font-size: 12px; }
+
+.ammo-loaded {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: rgba(88, 166, 255, 0.14);
+    border: 1px solid rgba(88, 166, 255, 0.28);
+    color: var(--accent-blue);
+    font-weight: 500;
+    white-space: nowrap;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== Иконки типов ===== */
+.item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+.item-icon svg { width: 16px; height: 16px; }
+
+.item-icon.weapon, .item-icon.ranged { color: #e05d5d; }
+.item-icon.magic_ranged, .item-icon.staff { color: #a371f7; }
+.item-icon.shield { color: #58a6ff; }
+.item-icon.magazine { color: #60a5fa; }
+.item-icon.consumable { color: #3fb984; }
+.item-icon.gear { color: #9ba5b4; }
+.item-icon.skills { color: #3fb984; }
+.item-icon.spells { color: #a371f7; }
+
+/* ===== Навыки ===== */
+.skill-op-cell { min-width: 0; }
+
+/* ===== Заклинания ===== */
+.spell-status-equipped {
+    background-color: rgba(63, 185, 132, 0.16) !important;
+    border-color: rgba(63, 185, 132, 0.35) !important;
+    color: #7ee2b8 !important;
+}
+.spell-status-memory {
+    background-color: var(--bg-input) !important;
+    color: var(--text-primary) !important;
+}
+.spell-status-phantom {
+    background-color: rgba(229, 83, 75, 0.16) !important;
+    border-color: rgba(229, 83, 75, 0.35) !important;
+    color: #f28b82 !important;
+}
+
+/* ===== Модалка: массовая выдача ===== */
+.give-others-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+    user-select: none;
+}
+.give-others-toggle input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent-indigo);
+    margin: 0;
+    cursor: pointer;
+}
+
+.give-others-box {
+    margin-top: 8px;
+    background-color: var(--bg-recessed);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.give-others-list {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.give-others-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-primary);
+    transition: background-color .12s ease;
+    user-select: none;
+}
+.give-others-item:hover { background-color: var(--bg-row-hover); }
+.give-others-item input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent-indigo);
+    margin: 0;
+    cursor: pointer;
+}
+.give-others-name { font-weight: 500; }
+.give-others-tag { color: var(--text-muted); font-size: 12px; }
+.give-others-empty { padding: 12px; text-align: center; color: var(--text-muted); font-size: 13px; }
+.give-others-selected {
+    font-size: 12px;
+    color: var(--accent-blue);
+    font-weight: 500;
+    padding-top: 4px;
+    border-top: 1px solid var(--border-divider);
+}
+
+/* ===== Модалка: списки предметов/навыков/заклинаний ===== */
+.modal-skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: var(--bg-recessed);
+    padding: 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+}
+
+.modal-skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: var(--bg-surface-elevated);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color .15s ease;
+    color: var(--text-primary);
+}
+.modal-skill-item:hover { background-color: var(--bg-row-hover); }
+.modal-skill-item.selected { background-color: var(--accent-indigo); color: #fff; }
+
+/* ===== Адаптив ===== */
+@media (max-width: 1024px) {
+    .inv-grid { grid-template-columns: minmax(180px, 1fr) 120px 100px 130px 150px 40px; }
+    .char-tab-pad { padding: 16px 20px; }
+    .inv-head-row, .skill-head-row, .spell-head-row { padding: 0 12px 6px 12px; }
+}
+
+@media (max-width: 900px) {
+    .inv-grid, .skill-grid, .spell-grid { min-width: 780px; }
+    .inv-table, .inv-head-row, .skill-head-row, .spell-head-row { overflow-x: auto; }
+}
+
+/* ===== Сворачиваемые группы инвентаря ===== */
+.inv-group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 8px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    cursor: pointer;
+    user-select: none;
+    text-align: left;
+    border-radius: var(--radius-sm);
+    transition: background-color .12s ease, color .12s ease;
+    margin-bottom: 4px;
+}
+.inv-group-header:hover {
+    background-color: var(--bg-row-hover);
+    color: var(--text-primary);
+}
+.inv-group-chevron {
+    display: inline-flex;
+    align-items: center;
+    transition: transform .15s ease;
+}
+.inv-group-chevron.collapsed {
+    transform: rotate(-90deg);
+}
+.inv-group-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text-muted);
+    padding: 1px 8px;
+    background-color: var(--bg-surface-elevated);
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* Кликабельные строки (магазин / оружие) */
+.data-row.clickable-row {
+    cursor: pointer;
+}
+.data-row.clickable-row:hover {
+    background-color: var(--bg-row-hover);
+}
+
+/* ===== Модалка магазина ===== */
+.mag-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(7, 9, 14, 0.76);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.mag-modal {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    color: var(--text-primary);
+}
+
+.mag-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-divider);
+}
+
+.mag-modal-header h2 {
+    font-size: 18px;
+    color: var(--text-primary);
+    margin: 0 0 4px 0;
+}
+
+.mag-modal-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.4px;
+}
+
+.mag-modal-body {
+    padding: 18px 22px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mag-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mag-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mag-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 6px;
+}
+
+.mag-slot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+    min-height: 38px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mag-slot.empty {
+    background-color: var(--bg-recessed);
+    border: 1px dashed #2a3142;
+    color: var(--text-muted);
+}
+.mag-slot.empty:hover {
+    border-color: #4b5c7e;
+    color: var(--text-secondary);
+}
+
+.mag-slot.filled {
+    background-color: rgba(88, 166, 255, 0.1);
+    border: 1px solid rgba(88, 166, 255, 0.32);
+    color: var(--text-primary);
+}
+.mag-slot.filled:hover {
+    background-color: rgba(229, 83, 75, 0.14);
+    border-color: rgba(229, 83, 75, 0.36);
+}
+
+.mag-slot-num {
+    font-size: 11px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: var(--text-muted);
+    min-width: 20px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.mag-slot-icon {
+    display: inline-flex;
+    color: var(--accent-blue);
+    flex-shrink: 0;
+}
+.mag-slot-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+.mag-slot-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+}
+
+.mag-slot-empty-text {
+    font-size: 12px;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.mag-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-divider);
+}

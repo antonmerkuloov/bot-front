@@ -5,11 +5,11 @@
 
 .sidebar {
     width: 240px;
-    background-color: #2b2d31;
+    background-color: var(--bg-surface);
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid #3f4147;
+    border-right: 1px solid var(--border-subtle);
     height: 100%;
     flex-shrink: 0;
     overflow-y: auto;
@@ -17,42 +17,109 @@
 
 .sidebar-title {
     font-size: 16px;
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 24px;
     padding-left: 8px;
+    font-weight: 600;
 }
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 16px;
     flex: 1;
 }
 
-.nav-link {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 6px;
-    color: #b5bac1;
-    font-size: 14px;
-    transition: background-color 0.15s;
+.nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
-.nav-link:hover { background-color: #35373c; color: #fff; }
-.nav-link.active { background-color: #404249; color: #fff; font-weight: 500; }
+.nav-group-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    padding: 6px 12px 4px 12px;
+}
 
-.logout-btn { width: 100%; margin-top: 16px; }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease;
+}
 
-/* Вот тут ключевое изменение: main-content больше не скроллится сам */
+.nav-link:hover {
+    background-color: var(--bg-row-hover);
+    color: var(--text-primary);
+}
+
+.nav-link.active {
+    background-color: rgba(88, 166, 255, 0.14);
+    color: var(--accent-blue);
+    font-weight: 500;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.nav-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.logout-btn {
+    width: 100%;
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    background-color: rgba(229, 83, 75, 0.12);
+    color: #f28b82;
+    border: 1px solid rgba(229, 83, 75, 0.3);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.logout-btn:hover {
+    background-color: rgba(229, 83, 75, 0.22);
+    border-color: rgba(229, 83, 75, 0.5);
+}
+
+.logout-icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+}
+.logout-icon svg { width: 14px; height: 14px; }
+
 .main-content {
     flex: 1;
     height: 100%;
     overflow: hidden;
+    background-color: var(--bg-obsidian);
 }
+
 @media (max-width: 768px) {
-    .layout {
-        flex-direction: column; /* Ставим меню сверху */
-    }
+    .layout { flex-direction: column; }
 
     .sidebar {
         width: 100%;
@@ -61,12 +128,13 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        overflow-x: auto; /* Если ссылок много, можно скроллить */
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+        height: auto;
     }
 
-    .sidebar-title {
-        display: none; /* Скрываем большой заголовок */
-    }
+    .sidebar-title { display: none; }
 
     .sidebar-nav {
         display: flex;
@@ -77,18 +145,17 @@
         padding-bottom: 5px;
     }
 
-    .nav-link {
-        padding: 8px 12px;
-        font-size: 14px;
+    .nav-group {
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
     }
 
-    .logout-btn {
-        margin-top: 0;
-        margin-left: 10px;
-        white-space: nowrap;
-    }
+    .nav-group-label { display: none; }
 
-    .main-content {
-        padding: 10px; /* Уменьшаем отступы */
-    }
+    .nav-link { padding: 8px 12px; font-size: 14px; }
+
+    .logout-btn { margin-top: 0; margin-left: 10px; white-space: nowrap; }
+
+    .main-content { padding: 10px; }
 }

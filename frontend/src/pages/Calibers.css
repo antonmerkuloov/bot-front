@@ -8,19 +8,23 @@
 .page-header-area {
     flex-shrink: 0;
     padding: 32px 32px 20px 32px;
-    background-color: #1e1f22;
-    border-bottom: 1px solid #3f4147;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
 .header-top { display: flex; justify-content: space-between; align-items: center; }
-.header-top h1 { font-size: 24px; color: #fff; }
+.header-top h1 { font-size: 24px; color: var(--text-primary); }
 
 .filters-bar {
-    display: flex; gap: 12px; background-color: #2b2d31;
-    padding: 16px; border-radius: 8px;
+    display: flex;
+    gap: 12px;
+    background-color: var(--bg-surface-elevated);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
 }
 .search-input { flex: 1; }
 .filters-bar select { min-width: 150px; }
@@ -32,41 +36,75 @@
 }
 
 .data-table {
-    width: 100%; border-collapse: collapse;
-    background-color: #2b2d31; border-radius: 8px; overflow: hidden;
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-surface-elevated);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
 }
 .data-table th, .data-table td {
-    padding: 14px 16px; text-align: left; border-bottom: 1px solid #3f4147;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-divider);
 }
 .data-table th {
-    background-color: #35373c; color: #b5bac1;
-    font-weight: 500; font-size: 13px; text-transform: uppercase;
-    position: sticky; top: 0; z-index: 5;
+    background-color: var(--bg-recessed);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-bottom: 1px solid var(--border-subtle);
 }
 .data-table tr:last-child td { border-bottom: none; }
 
-.data-table code { background-color: #1e1f22; padding: 2px 6px; border-radius: 4px; color: #58a6ff; }
+.data-table code {
+    background-color: var(--bg-recessed);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent-blue);
+}
 
 .status-badge { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 500; }
-.status-badge.active { background-color: #1a6b3c; color: #d1f5e0; }
-.status-badge.inactive { background-color: #6b1a1a; color: #f5d1d1; }
+.status-badge.active { background-color: rgba(63, 185, 132, 0.2); color: #7ee2b8; border: 1px solid rgba(63, 185, 132, 0.35); }
+.status-badge.inactive { background-color: rgba(229, 83, 75, 0.2); color: #f28b82; border: 1px solid rgba(229, 83, 75, 0.35); }
 .inactive-row { opacity: 0.6; }
 
 .pagination-footer {
-    flex-shrink: 0; padding: 16px 32px; background-color: #1e1f22;
-    border-top: 1px solid #3f4147;
-    display: flex; justify-content: center; align-items: center; gap: 16px;
+    flex-shrink: 0;
+    padding: 16px 32px;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
 }
-.pagination-footer button { background-color: #35373c; color: #fff; padding: 8px 16px; }
-.pagination-footer button:hover:not(:disabled) { background-color: #4e5058; }
+.pagination-footer button {
+    background-color: #1a1f2b;
+    color: var(--text-secondary);
+    border: 1px solid #2a3142;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    transition: all .15s ease;
+}
+.pagination-footer button:hover:not(:disabled) {
+    background-color: #222938;
+    border-color: #3a445b;
+    color: var(--text-primary);
+}
 
 .btn-primary.small, .btn-secondary.small, .btn-danger.small {
-    padding: 6px 12px; font-size: 13px; margin-right: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-right: 8px;
 }
-.error-msg { color: #f04747; }
+.error-msg { color: #f28b82; }
 
 .modal-form { display: flex; flex-direction: column; gap: 16px; }
 .form-row { display: flex; flex-direction: column; gap: 8px; }
-.form-row label { font-size: 14px; color: #b5bac1; }
+.form-row label { font-size: 14px; color: var(--text-secondary); }
 .form-row input, .form-row select { width: 100%; }
 .form-actions { display: flex; gap: 12px; margin-top: 8px; }
