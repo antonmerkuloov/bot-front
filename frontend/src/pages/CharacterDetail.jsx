@@ -67,6 +67,33 @@ function getDurabilityColor(pct) {
     return { hex: `rgb(${r}, ${g}, ${b})`, glow: `rgba(${r}, ${g}, ${b}, 0.5)` };
 }
 
+function StepperInput({ value, onCommit, min = 0, max, width = 48 }) {
+    const [local, setLocal] = useState(String(value));
+    useEffect(() => { setLocal(String(value)); }, [value]);
+
+    const commit = () => {
+        const num = Number(local);
+        if (isNaN(num)) { setLocal(String(value)); return; }
+        let v = num;
+        if (min !== undefined) v = Math.max(min, v);
+        if (max !== undefined && max !== null) v = Math.min(max, v);
+        onCommit(v);
+        setLocal(String(v));
+    };
+
+    return (
+        <input
+            className="stepper-input tabular-nums"
+            value={local}
+            onChange={(e) => setLocal(e.target.value)}
+            onBlur={commit}
+            onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); commit(); e.target.blur(); } }}
+            style={{ width }}
+            inputMode="numeric"
+        />
+    );
+}
+
 export default function CharacterDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -508,6 +535,7 @@ export default function CharacterDetail() {
         const durPct = hasDur ? Math.max(0, Math.min(100, (item.durability_current / it.max_durability) * 100)) : 0;
         const durColor = hasDur ? getDurabilityColor(durPct) : null;
         const maxAmmo = getMaxAmmo(item);
+        const maxAmmoNum = maxAmmo === '?' ? 99 : maxAmmo;
         const showAmmo = ['ranged', 'magazine', 'magic_ranged'].includes(it.type);
         const loadedAmmo = item.loaded_ammo;
         const showLoadedAmmo = loadedAmmo && (loadedAmmo.short_name || loadedAmmo.name);
@@ -545,7 +573,7 @@ export default function CharacterDetail() {
                 <div>
                     <div className="stepper">
                         <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'quantity', -1))}>−</button>
-                        <span className="stepper-val tabular-nums">{item.quantity}</span>
+                        <StepperInput value={item.quantity} onCommit={(val) => handleUpdateItem(item.id, 'quantity', val)} min={1} width={44} />
                         <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'quantity', 1))}>+</button>
                     </div>
                 </div>
@@ -553,8 +581,10 @@ export default function CharacterDetail() {
                     {hasDur ? (
                         <div className="stepper">
                             <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'durability_current', -1))}>−</button>
-                            <span className="stepper-val tabular-nums" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                                <span className="dur-dot" style={{ background: durColor.hex }} />{item.durability_current} / {it.max_durability}
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                <span className="dur-dot" style={{ background: durColor.hex }} />
+                                <StepperInput value={item.durability_current} onCommit={(val) => handleUpdateItem(item.id, 'durability_current', val)} min={0} max={it.max_durability} width={44} />
+                                <span>/ {it.max_durability}</span>
                             </span>
                             <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'durability_current', 1))}>+</button>
                         </div>
@@ -565,7 +595,7 @@ export default function CharacterDetail() {
                         <div className="ammo-cell">
                             <div className="stepper">
                                 <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'current_ammo', -1))}>−</button>
-                                <span className="stepper-val tabular-nums">{item.current_ammo}</span>
+                                <StepperInput value={item.current_ammo} onCommit={(val) => handleUpdateItem(item.id, 'current_ammo', val)} min={0} max={maxAmmoNum} width={44} />
                                 <button className="stepper-btn" onClick={cellClick(() => stepItemField(item.id, 'current_ammo', 1))}>+</button>
                             </div>
                             <span className="ammo-max">/ {maxAmmo}</span>
@@ -666,13 +696,13 @@ export default function CharacterDetail() {
                                         <div className="vitals-controls">
                                             <div className="stepper">
                                                 <button className="stepper-btn" onClick={() => stepAttr(v.key, -5)}>−</button>
-                                                <span className="stepper-val tabular-nums">{cur}</span>
+                                                <StepperInput value={cur} onCommit={(val) => handleAttrChange(v.key, val)} min={0} max={max} width={52} />
                                                 <button className="stepper-btn" onClick={() => stepAttr(v.key, 5)}>+</button>
                                             </div>
                                             <span className="vitals-slash">/</span>
                                             <div className="stepper">
                                                 <button className="stepper-btn" onClick={() => stepAttr(`max_${v.key}`, -5)}>−</button>
-                                                <span className="stepper-val tabular-nums">{max}</span>
+                                                <StepperInput value={max} onCommit={(val) => handleAttrChange(`max_${v.key}`, val)} min={0} width={52} />
                                                 <button className="stepper-btn" onClick={() => stepAttr(`max_${v.key}`, 5)}>+</button>
                                             </div>
                                         </div>
@@ -693,7 +723,7 @@ export default function CharacterDetail() {
                                 <div className="vitals-controls">
                                     <div className="stepper">
                                         <button className="stepper-btn" onClick={() => stepAttr('money', -10)}>−</button>
-                                        <span className="stepper-val tabular-nums">{char.money}</span>
+                                        <StepperInput value={char.money} onCommit={(val) => handleAttrChange('money', val)} min={0} width={70} />
                                         <button className="stepper-btn" onClick={() => stepAttr('money', 10)}>+</button>
                                     </div>
                                     <span className="vitals-slash">🥉</span>
@@ -710,7 +740,7 @@ export default function CharacterDetail() {
                                 <div className="vitals-controls">
                                     <div className="stepper">
                                         <button className="stepper-btn" onClick={() => stepAttr('jc', -1)}>−</button>
-                                        <span className="stepper-val tabular-nums">{char.jc}</span>
+                                        <StepperInput value={char.jc} onCommit={(val) => handleAttrChange('jc', val)} min={0} width={52} />
                                         <button className="stepper-btn" onClick={() => stepAttr('jc', 1)}>+</button>
                                     </div>
                                 </div>
@@ -778,7 +808,7 @@ export default function CharacterDetail() {
                                         <div className="skill-op-cell">
                                             <div className="stepper">
                                                 <button className="stepper-btn" onClick={() => stepSkillExp(s.skill_id, -1)}>−</button>
-                                                <span className="stepper-val tabular-nums">{exp}</span>
+                                                <StepperInput value={exp} onCommit={(val) => handleUpdateSkill(s.skill_id, 'experience', val)} min={0} max={maxExp} width={44} />
                                                 <button className="stepper-btn" onClick={() => stepSkillExp(s.skill_id, 1)}>+</button>
                                             </div>
                                             <div className="progress-track" style={{ marginTop: '6px' }}><div className={`progress-fill ${isMagic ? 'progress-violet' : s.skills?.category === 'attack' ? 'progress-coral' : 'progress-cyan'}`} style={{ width: `${pct}%` }} /></div>
